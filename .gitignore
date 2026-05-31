@@ -1,0 +1,8 @@
+.venv/
+.start-cache/
+__pycache__/
+*.pyc
+.env
+runs/
+logs/
+*.log

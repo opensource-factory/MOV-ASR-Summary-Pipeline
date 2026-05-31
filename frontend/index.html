@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MOV ASR Summary Pipeline</title>
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar" aria-label="Pipeline controls">
+        <div>
+          <p class="eyebrow">MOV to summary</p>
+          <h1>ASR Pipeline</h1>
+        </div>
+        <form id="upload-form" class="upload-form">
+          <input id="file-input" type="file" name="file" accept=".mov,.mp4,.m4v,video/quicktime,video/mp4" required />
+          <button type="submit">Run pipeline</button>
+        </form>
+      </section>
+
+      <section class="status-band">
+        <div>
+          <span class="label">Current job</span>
+          <strong id="job-label">No job yet</strong>
+        </div>
+        <div>
+          <span class="label">Status</span>
+          <strong id="job-status">Idle</strong>
+        </div>
+      </section>
+
+      <section class="dag-wrap" aria-label="Pipeline DAG">
+        <div id="dag" class="dag"></div>
+      </section>
+
+      <section class="results-grid">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Summary</h2>
+            <button id="summary-preview" class="ghost-button hidden" type="button">Preview</button>
+            <a id="summary-download" class="artifact-link hidden" href="#">Download</a>
+          </div>
+          <pre id="summary-output">Upload a MOV video to begin.</pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Transcript</h2>
+            <button id="transcript-preview" class="ghost-button hidden" type="button">Preview</button>
+            <a id="transcript-download" class="artifact-link hidden" href="#">Download</a>
+          </div>
+          <pre id="transcript-output"></pre>
+        </article>
+      </section>
+    </main>
+
+    <div id="artifact-modal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-head">
+          <div>
+            <p class="modal-kicker">Artifact preview</p>
+            <h2 id="modal-title">Preview</h2>
+          </div>
+          <button type="button" class="ghost-button" data-modal-close>Close</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>
